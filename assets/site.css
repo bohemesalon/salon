@@ -186,3 +186,20 @@ html[lang=ru] .btn{letter-spacing:.18em}
 .ck button{padding:13px 22px;white-space:nowrap}
 .legal{padding-top:88px}.legal h1{font-size:46px}
 }
+
+.hero .speak{font-size:13px;letter-spacing:.16em;color:#d9d5cc;text-transform:uppercase;margin:0 0 auto;padding-bottom:32px}
+.hero h1:has(+ .speak){margin-bottom:0;padding-bottom:12px}
+.pricebtns .btns{width:100%}
+@media (min-width:900px){.hero .speak{margin:0;padding-bottom:48px;font-size:14px}.hero h1:has(+ .speak){padding-bottom:14px}.pricebtns .btns{width:auto}}
+
+.foot .pay{font-size:12px;letter-spacing:.12em;color:#a9a59c;text-transform:uppercase;text-align:center}
+@media (min-width:900px){.foot{flex-wrap:wrap}.foot .pay{flex-basis:100%;text-align:left;padding-top:4px}}
+/* before & after */
+.ba{display:grid;grid-template-columns:1fr;gap:16px;margin-top:18px}
+.bacard{margin:0}
+.bapair{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.bapair div{position:relative;overflow:hidden}
+.bapair img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.bapair span{position:absolute;left:8px;bottom:8px;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#f4f1ea;background:rgba(0,0,0,.55);padding:4px 8px}
+.bacard figcaption{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#a9a59c;padding-top:10px}
+@media (min-width:900px){.ba{grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}.bapair{gap:6px}.bapair span{left:12px;bottom:12px;font-size:11px}}
