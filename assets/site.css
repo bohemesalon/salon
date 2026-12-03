@@ -207,3 +207,9 @@ html[lang=ru] .btn{letter-spacing:.18em}
 /* service pages: heading in capitals, like the home page */
 .phero h1{text-transform:uppercase;letter-spacing:.07em;font-size:clamp(23px,6.6vw,28px);line-height:1.25}
 @media (min-width:900px){.phero h1{font-size:clamp(32px,2.9vw,42px);line-height:1.2}}
+/* service pages: section headings in capitals, same face as the page heading */
+main:has(.phero) h2,main:has(.phero) h3{text-transform:uppercase;letter-spacing:.07em}
+main:has(.phero) .sec h2{font-size:22px;line-height:1.25}
+main:has(.phero) .facts h3,main:has(.phero) .pg h3{font-size:16px;line-height:1.35}
+main:has(.phero) #prices>.lbl{display:none}
+@media (min-width:900px){main:has(.phero) .sec h2{font-size:32px;line-height:1.2}main:has(.phero) .facts h3,main:has(.phero) .pg h3{font-size:17px}}
