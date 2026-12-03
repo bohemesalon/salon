@@ -213,3 +213,10 @@ main:has(.phero) .sec h2{font-size:22px;line-height:1.25}
 main:has(.phero) .facts h3,main:has(.phero) .pg h3{font-size:16px;line-height:1.35}
 main:has(.phero) #prices>.lbl{display:none}
 @media (min-width:900px){main:has(.phero) .sec h2{font-size:32px;line-height:1.2}main:has(.phero) .facts h3,main:has(.phero) .pg h3{font-size:17px}}
+/* service pages: logo in the top bar, rating line, centred hero */
+.brand img{height:44px;width:auto;display:block}
+.brand:has(img){padding:0}
+.prate{font-size:13px;letter-spacing:.14em}
+.prate a{color:#d9d5cc;text-underline-offset:4px}
+.phero>div{text-align:center}
+@media (min-width:900px){.phero .lead{margin-left:auto;margin-right:auto}.phero .btns.left{justify-content:center}.phero .jump{text-align:center}}
