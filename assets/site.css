@@ -203,3 +203,7 @@ html[lang=ru] .btn{letter-spacing:.18em}
 .bapair span{position:absolute;left:8px;bottom:8px;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#f4f1ea;background:rgba(0,0,0,.55);padding:4px 8px}
 .bacard figcaption{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#a9a59c;padding-top:10px}
 @media (min-width:900px){.ba{grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}.bapair{gap:6px}.bapair span{left:12px;bottom:12px;font-size:11px}}
+
+/* service pages: heading in capitals, like the home page */
+.phero h1{text-transform:uppercase;letter-spacing:.07em;font-size:clamp(23px,6.6vw,28px);line-height:1.25}
+@media (min-width:900px){.phero h1{font-size:clamp(32px,2.9vw,42px);line-height:1.2}}
