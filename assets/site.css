@@ -227,3 +227,8 @@ main:has(.phero) #prices>.lbl{display:none}
 .brand img{height:52px}
 .phero h1{font-size:clamp(19px,5.4vw,22px);letter-spacing:.1em}
 @media (min-width:900px){.brand img{height:54px}.phero h1{font-size:clamp(28px,2.5vw,36px);letter-spacing:.07em}}
+/* home page: section headings in capitals, like the service pages */
+main:has(.hero) h2,main:has(.hero) h3{text-transform:uppercase;letter-spacing:.07em}
+main:has(.hero) .sec h2{font-size:22px;line-height:1.25}
+main:has(.hero) .facts h3{font-size:16px;line-height:1.35}
+@media (min-width:900px){main:has(.hero) .sec h2{font-size:32px;line-height:1.2}main:has(.hero) .facts h3{font-size:17px}}
