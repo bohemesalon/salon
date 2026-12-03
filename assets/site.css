@@ -223,3 +223,7 @@ main:has(.phero) #prices>.lbl{display:none}
 /* service pages: language line under the heading; heading slightly higher on phones */
 .pspeak{font-size:13px;letter-spacing:.16em;color:#d9d5cc;text-transform:uppercase;margin-top:-8px}
 @media (max-width:899px){.phero{padding-top:28px}}
+/* service pages: larger logo, smaller page heading */
+.brand img{height:52px}
+.phero h1{font-size:clamp(19px,5.4vw,22px);letter-spacing:.1em}
+@media (min-width:900px){.brand img{height:54px}.phero h1{font-size:clamp(28px,2.5vw,36px);letter-spacing:.07em}}
