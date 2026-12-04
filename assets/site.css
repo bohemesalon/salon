@@ -236,3 +236,7 @@ main:has(.hero) .facts h3{font-size:16px;line-height:1.35}
 .plogo{display:block;align-self:center;width:min(330px,86%)}
 .plogo img{width:100%;height:auto;display:block}
 @media (min-width:900px){.plogo{grid-column:1/-1;justify-self:center;width:460px}.phero:has(.plogo){padding-top:32px;row-gap:48px}}
+/* home page: rating line with a link to Google reviews, as on the service pages */
+.hero .prate{margin:0 0 auto;padding-bottom:32px}
+.hero .speak:has(+ .prate),.hero h1:has(+ .prate){margin-bottom:0;padding-bottom:12px}
+@media (min-width:900px){.hero .prate{margin:0;padding-bottom:48px}.hero .speak:has(+ .prate),.hero h1:has(+ .prate){padding-bottom:14px}}
