@@ -232,3 +232,7 @@ main:has(.hero) h2,main:has(.hero) h3{text-transform:uppercase;letter-spacing:.0
 main:has(.hero) .sec h2{font-size:22px;line-height:1.25}
 main:has(.hero) .facts h3{font-size:16px;line-height:1.35}
 @media (min-width:900px){main:has(.hero) .sec h2{font-size:32px;line-height:1.2}main:has(.hero) .facts h3{font-size:17px}}
+/* service pages: logo under the top bar, centred, like the home page */
+.plogo{display:block;align-self:center;width:min(330px,86%)}
+.plogo img{width:100%;height:auto;display:block}
+@media (min-width:900px){.plogo{grid-column:1/-1;justify-self:center;width:460px}.phero:has(.plogo){padding-top:32px;row-gap:48px}}
