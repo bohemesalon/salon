@@ -240,3 +240,7 @@ main:has(.hero) .facts h3{font-size:16px;line-height:1.35}
 .hero .prate{margin:0 0 auto;padding-bottom:32px}
 .hero .speak:has(+ .prate),.hero h1:has(+ .prate){margin-bottom:0;padding-bottom:12px}
 @media (min-width:900px){.hero .prate{margin:0;padding-bottom:48px}.hero .speak:has(+ .prate),.hero h1:has(+ .prate){padding-bottom:14px}}
+/* service pages: address line with a map link under the rating */
+.phero .ploc{margin-top:-12px}
+.phero .ploc .dsk{display:none}
+@media (min-width:900px){.phero .ploc{margin-top:0}.phero .ploc .dsk{display:inline}}
