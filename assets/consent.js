@@ -57,3 +57,21 @@ else if(/^tel:/.test(h))gtag('event','phone_click',{page_lang:L});
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
+/* Visitors from Google Ads (gclid/gbraid/wbraid or src=ads) book via separate Altegio forms: "Реклама ES/EN/RU". */
+(function(){
+var M={'1490060':'1491277','1491028':'1491276','1490062':'1491278'};
+if(!/[?&](gclid|gbraid|wbraid)=|[?&]src=ads(&|#|$)/.test(location.search))return;
+function fix(){
+var here=location.pathname;
+document.querySelectorAll('a[href]').forEach(function(a){
+var h=a.getAttribute('href')||'';
+if(/alteg\.io/.test(h)){a.setAttribute('href',h.replace(/\bn(1490060|1491028|1490062)\.alteg\.io/,function(m,id){return 'n'+M[id]+'.alteg.io'}));return}
+if(/^(#|tel:|mailto:|javascript:)/i.test(h))return;
+var u;try{u=new URL(h,location.href)}catch(e){return}
+if(u.origin!==location.origin||u.pathname===here)return;
+if(u.searchParams.get('src')==='ads')return;
+u.searchParams.set('src','ads');a.setAttribute('href',u.pathname+u.search+u.hash);
+});
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix);else fix();
+})();
