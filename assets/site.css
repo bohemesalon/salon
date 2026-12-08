@@ -134,7 +134,7 @@ html[lang=ru] .btn{letter-spacing:.18em}
 .pcols{columns:2;column-gap:96px;padding-top:26px}
 .pg{margin-bottom:48px}
 .pg h3{font-size:24px}
-#prices .btns:not(.left){padding-top:34px}
+#prices .btns:not(.left),#brows .btns:not(.left){padding-top:34px}
 .big{font-size:120px}
 .phero{display:grid;grid-template-columns:1fr 520px;gap:96px;align-items:center;padding-top:88px}
 .phero>div{gap:28px}
