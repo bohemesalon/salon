@@ -244,3 +244,11 @@ main:has(.hero) .facts h3{font-size:16px;line-height:1.35}
 .phero .ploc{margin-top:-12px}
 .phero .ploc .dsk{display:none}
 @media (min-width:900px){.phero .ploc{margin-top:0}.phero .ploc .dsk{display:inline}}
+/* home page: three services (hair, nails, brows) */
+.split.s3{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.split.s3 .btn{font-size:12px;letter-spacing:.1em;padding:15px 0}
+@media (min-width:900px){.tiles.t3{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.tiles.t3 .tile img{height:auto;aspect-ratio:4/5}.tiles.t3 .tile>div{flex-direction:column;align-items:flex-start;gap:4px}}
+.tile img.mid{object-position:center 40%}
+/* hero photo shown whole (no side cropping) */
+.phero>img.fit,.grid.fit img{height:auto;aspect-ratio:4/5}
+@media (max-width:899px){.phero>img.fit{width:min(100%,480px);align-self:center}}
