@@ -57,20 +57,28 @@ else if(/^tel:/.test(h))gtag('event','phone_click',{page_lang:L});
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
-/* Visitors from Google Ads (gclid/gbraid/wbraid or src=ads) book via separate Altegio forms: "Реклама ES/EN/RU". */
+/* Visitors from Google Ads book via separate Altegio forms.
+   src=b26|n26|c27 (campaign "final URL suffix" in Google Ads) -> that campaign's forms ("Реклама Boheme26/Nails26/Cejas27 <lang>");
+   other ad traffic (gclid/gbraid/wbraid or src=ads) -> "Реклама ES/EN/RU". */
 (function(){
-var M={'1490060':'1491277','1491028':'1491276','1490062':'1491278'};
-if(!/[?&](gclid|gbraid|wbraid)=|[?&]src=ads(&|#|$)/.test(location.search))return;
+var LANG={'1490060':'es','1491028':'en','1490062':'ru'};
+var GEN={es:'1491277',en:'1491276',ru:'1491278'};
+var CAMP={b26:{en:'1491923',ru:'1491924'},n26:{en:'1491925',ru:'1491927'},c27:{es:'1491928',en:'1491929'}};
+var q=location.search,m=q.match(/[?&]src=([a-z0-9]+)(?=&|#|$)/i),src=m?m[1].toLowerCase():'';
+var camp=Object.prototype.hasOwnProperty.call(CAMP,src)?src:'';
+if(!camp&&src!=='ads'&&!/[?&](gclid|gbraid|wbraid)=/.test(q))return;
+var tag=camp||'ads';
+function form(id){var l=LANG[id];return (camp&&CAMP[camp][l])||GEN[l]}
 function fix(){
 var here=location.pathname;
 document.querySelectorAll('a[href]').forEach(function(a){
 var h=a.getAttribute('href')||'';
-if(/alteg\.io/.test(h)){a.setAttribute('href',h.replace(/\bn(1490060|1491028|1490062)\.alteg\.io/,function(m,id){return 'n'+M[id]+'.alteg.io'}));return}
+if(/alteg\.io/.test(h)){a.setAttribute('href',h.replace(/\bn(1490060|1491028|1490062)\.alteg\.io/,function(x,id){return 'n'+form(id)+'.alteg.io'}));return}
 if(/^(#|tel:|mailto:|javascript:)/i.test(h))return;
 var u;try{u=new URL(h,location.href)}catch(e){return}
 if(u.origin!==location.origin||u.pathname===here)return;
-if(u.searchParams.get('src')==='ads')return;
-u.searchParams.set('src','ads');a.setAttribute('href',u.pathname+u.search+u.hash);
+if(u.searchParams.get('src')===tag)return;
+u.searchParams.set('src',tag);a.setAttribute('href',u.pathname+u.search+u.hash);
 });
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix);else fix();
