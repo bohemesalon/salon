@@ -59,20 +59,26 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();
 /* Visitors from Google Ads book via separate Altegio forms.
    src=b26|n26|c27 (campaign "final URL suffix" in Google Ads) -> that campaign's forms ("Реклама Boheme26/Nails26/Cejas27 <lang>");
-   other ad traffic (gclid/gbraid/wbraid or src=ads) -> "Реклама ES/EN/RU". */
+   other ad traffic (gclid/gbraid/wbraid, src=ads or src=w27) -> "Реклама ES/EN/RU".
+   For the same visitors the WhatsApp buttons open with a short ready message ending in the campaign code
+   (Ref. B26 / N26 / C27 / W27, or AD when the campaign is not known), so the salon sees where the chat came from. */
 (function(){
 var LANG={'1490060':'es','1491028':'en','1490062':'ru'};
 var GEN={es:'1491277',en:'1491276',ru:'1491278'};
-var CAMP={b26:{en:'1491923',ru:'1491924'},n26:{en:'1491925',ru:'1491927'},c27:{es:'1491928',en:'1491929'}};
+var CAMP={b26:{en:'1491923',ru:'1491924'},n26:{en:'1491925',ru:'1491927'},c27:{es:'1491928',en:'1491929'},w27:{}};
+var WA={es:['Hola, quiero pedir cita.','Ref.'],en:['Hello, I would like to book an appointment.','Ref.'],ru:['Здравствуйте, хочу записаться.','Код']};
 var q=location.search,m=q.match(/[?&]src=([a-z0-9]+)(?=&|#|$)/i),src=m?m[1].toLowerCase():'';
 var camp=Object.prototype.hasOwnProperty.call(CAMP,src)?src:'';
 if(!camp&&src!=='ads'&&!/[?&](gclid|gbraid|wbraid)=/.test(q))return;
 var tag=camp||'ads';
+var wl=WA[(document.documentElement.lang||'en').slice(0,2)]||WA.en;
+var wtxt=wl[0]+' ('+wl[1]+' '+(camp?camp.toUpperCase():'AD')+')';
 function form(id){var l=LANG[id];return (camp&&CAMP[camp][l])||GEN[l]}
 function fix(){
 var here=location.pathname;
 document.querySelectorAll('a[href]').forEach(function(a){
 var h=a.getAttribute('href')||'';
+if(/^https:\/\/wa\.me\/\d+$/.test(h)){a.setAttribute('href',h+'?text='+encodeURIComponent(wtxt));return}
 if(/alteg\.io/.test(h)){a.setAttribute('href',h.replace(/\bn(1490060|1491028|1490062)\.alteg\.io/,function(x,id){return 'n'+form(id)+'.alteg.io'}));return}
 if(/^(#|tel:|mailto:|javascript:)/i.test(h))return;
 var u;try{u=new URL(h,location.href)}catch(e){return}
