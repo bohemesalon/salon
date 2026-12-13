@@ -252,3 +252,7 @@ main:has(.hero) .facts h3{font-size:16px;line-height:1.35}
 /* hero photo shown whole (no side cropping) */
 .phero>img.fit,.grid.fit img{height:auto;aspect-ratio:4/5}
 @media (max-width:899px){.phero>img.fit{width:min(100%,480px);align-self:center}}
+/* Desktop menu: one line from 1280px; narrower screens use the МЕНЮ button (the menu has 6 items since the FAQ page) */
+@media (min-width:900px){.dnav a{white-space:nowrap}}
+@media (min-width:900px) and (max-width:1279px){.top .mbtn{display:block}.top .dnav{display:none}}
+@media (min-width:1280px) and (max-width:1439px){.dnav{gap:22px}.dnav a{letter-spacing:.12em}.brand{margin-right:28px}}

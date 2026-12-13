@@ -89,7 +89,7 @@ u.searchParams.set('src',tag);a.setAttribute('href',u.pathname+u.search+u.hash);
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix);else fix();
 })();
-/* Card acceptance marks under the payment line in the footer (official artwork, unaltered) */
+/* Card acceptance marks under the payment line in the footer: official artwork, unaltered, all shown at the same size on white tiles */
 (function(){
 function add(){
 var p=document.querySelector('.foot .pay');
@@ -97,13 +97,14 @@ if(!p||document.querySelector('.foot .cards'))return;
 var s=document.querySelector('script[src*="consent.js"]');
 var base;try{base=new URL('img/',s?s.src:location.href)}catch(e){return}
 if(!document.getElementById('cards-css')){var st=document.createElement('style');st.id='cards-css';
-st.textContent='.foot .cards{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:-6px}'+
-'.foot .cards img{display:block;width:auto}.foot .cards .visa{height:46px}.foot .cards .mc{height:38px}.foot .cards .amex{height:39px;margin-left:6px}'+
-'@media (min-width:900px){.foot .cards{flex-basis:100%;justify-content:flex-start;margin-left:-16px}}';
+st.textContent='.foot .cards{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;max-width:224px}'+
+'.foot .pay .np{text-transform:none}.foot .cards img{display:block;box-sizing:border-box;width:50px;height:32px;object-fit:contain;background:#fff;border-radius:4px}'+
+'.foot .cards .visa{padding:9px 6px}.foot .cards .mc{padding:5px 8px}.foot .cards .amex{padding:2px}.foot .cards .jcb{padding:1px}.foot .cards .up{padding:3px 4px}.foot .cards .dc,.foot .cards .ds{padding:0}'+
+'@media (min-width:900px){.foot .cards{flex-basis:100%;justify-content:flex-start;max-width:none}.foot .cards img{width:56px;height:36px}.foot .cards .visa{padding:10px 7px}}';
 document.head.appendChild(st)}
 var d=document.createElement('div');d.className='cards';
-[['pay-visa.png','Visa','visa',76,46],['pay-mastercard.svg','Mastercard','mc',54,38],['pay-amex.png','American Express','amex',39,39]].forEach(function(c){
-var i=document.createElement('img');i.src=new URL(c[0],base).href;i.alt=c[1];i.className=c[2];i.width=c[3];i.height=c[4];i.loading='lazy';i.decoding='async';d.appendChild(i)});
+[['pay-visa-blue.svg','Visa','visa'],['pay-mastercard.svg','Mastercard','mc'],['pay-amex.png','American Express','amex'],['pay-diners.png','Diners Club International','dc'],['pay-discover.png','Discover','ds'],['pay-jcb.gif','JCB','jcb'],['pay-unionpay.png','UnionPay','up']].forEach(function(c){
+var i=document.createElement('img');i.src=new URL(c[0],base).href;i.alt=c[1];i.className=c[2];i.width=56;i.height=36;i.loading='lazy';i.decoding='async';d.appendChild(i)});
 p.insertAdjacentElement('afterend',d);
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',add);else add();
