@@ -59,14 +59,14 @@ else if(a.closest('.xsell'))gtag('event','cross_service_click',{link_url:h,from_
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
 /* Visitors from Google Ads book via separate Altegio forms.
-   src=b26|n26|c27 (campaign "final URL suffix" in Google Ads) -> that campaign's forms ("Реклама Boheme26/Nails26/Cejas27 <lang>");
-   other ad traffic (gclid/gbraid/wbraid, src=ads or src=w27) -> "Реклама ES/EN/RU".
+   src=b26|n26|c27|w27 (campaign "final URL suffix" in Google Ads) -> that campaign's forms ("Реклама Boheme26/Nails26/Cejas27/Winter27 <lang>");
+   other ad traffic (gclid/gbraid/wbraid or src=ads without a campaign code) -> "Реклама ES/EN/RU".
    For the same visitors the WhatsApp buttons open with a short ready message ending in the campaign code
    (Ref. B26 / N26 / C27 / W27, or AD when the campaign is not known), so the salon sees where the chat came from. */
 (function(){
 var LANG={'1490060':'es','1491028':'en','1490062':'ru'};
 var GEN={es:'1491277',en:'1491276',ru:'1491278'};
-var CAMP={b26:{en:'1491923',ru:'1491924'},n26:{en:'1491925',ru:'1491927'},c27:{es:'1491928',en:'1491929'},w27:{}};
+var CAMP={b26:{en:'1491923',ru:'1491924',es:'1492360'},n26:{en:'1491925',ru:'1491927',es:'1492361'},c27:{es:'1491928',en:'1491929'},w27:{en:'1492354',es:'1492356',ru:'1492359'}};
 var WA={es:['Hola, quiero pedir cita.','Ref.'],en:['Hello, I would like to book an appointment.','Ref.'],ru:['Здравствуйте, хочу записаться.','Код']};
 var q=location.search,m=q.match(/[?&]src=([a-z0-9]+)(?=&|#|$)/i),src=m?m[1].toLowerCase():'';
 var camp=Object.prototype.hasOwnProperty.call(CAMP,src)?src:'';
