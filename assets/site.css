@@ -256,3 +256,5 @@ main:has(.hero) .facts h3{font-size:16px;line-height:1.35}
 @media (min-width:900px){.dnav a{white-space:nowrap}}
 @media (min-width:900px) and (max-width:1279px){.top .mbtn{display:block}.top .dnav{display:none}}
 @media (min-width:1280px) and (max-width:1439px){.dnav{gap:22px}.dnav a{letter-spacing:.12em}.brand{margin-right:28px}}
+/* Payment line in normal case, same look as "Apple Pay" (owner 14.12) */
+.foot .pay{text-transform:none}
