@@ -53,6 +53,7 @@ var h=a.getAttribute('href')||'';
 if(/alteg\.io/.test(h))gtag('event','book_click',{link_url:h,page_lang:L});
 else if(/wa\.me/.test(h))gtag('event','whatsapp_click',{page_lang:L});
 else if(/^tel:/.test(h))gtag('event','phone_click',{page_lang:L});
+else if(a.closest('.xsell'))gtag('event','cross_service_click',{link_url:h,from_page:location.pathname,page_lang:L});
 });
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
