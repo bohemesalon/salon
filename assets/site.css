@@ -262,3 +262,8 @@ main:has(.hero) .facts h3{font-size:16px;line-height:1.35}
 @media (min-width:900px){.btns.wc{display:flex}.btns .wl{display:inline}.btns.wc .tel{display:none}}
 .hfoot{flex-wrap:wrap}.hfoot .hsep{display:none}.hfoot .htel{flex-basis:100%;text-align:center;padding-top:0}
 @media (min-width:900px){.hfoot .hsep{display:inline}.hfoot .htel{flex-basis:auto;padding-top:14px}}
+
+/* brand line (Medavita) */
+.visit .prodline{margin:44px auto 0;padding-top:32px;border-top:1px solid #2c2b28;max-width:420px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.visit .prodline img{display:block;width:180px;height:auto}
+.visit .prodline .muted{padding:0;font-size:14px;letter-spacing:.02em}
