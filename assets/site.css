@@ -267,3 +267,11 @@ main:has(.hero) .facts h3{font-size:16px;line-height:1.35}
 .visit .prodline{margin:44px auto 0;padding-top:32px;border-top:1px solid #2c2b28;max-width:420px;display:flex;flex-direction:column;align-items:center;gap:12px}
 .visit .prodline img{display:block;width:180px;height:auto}
 .visit .prodline .muted{padding:0;font-size:14px;letter-spacing:.02em}
+/* brand line: two brands */
+.visit .prodline{max-width:520px}
+.visit .prodline .brands{display:flex;justify-content:center;align-items:flex-start;gap:24px 36px;flex-wrap:wrap;margin-top:6px}
+.visit .prodline .brands a{display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none;color:inherit}
+.visit .prodline .brands .lg{height:30px;display:flex;align-items:center}
+.visit .prodline .brands .mv{width:150px;height:auto}
+.visit .prodline .brands .er{height:26px;width:auto}
+.visit .prodline .brands .cap{font-size:13px;line-height:1.5;color:#a9a59c;letter-spacing:.02em;text-align:center}
