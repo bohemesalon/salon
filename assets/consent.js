@@ -2,9 +2,9 @@
 var ID='G-HHYQCVRWEH',KEY='bh_consent',YEAR=31536e6;
 var L=(document.documentElement.lang||'en').slice(0,2);
 var T={
-en:{t:'We use cookies to measure visits and the results of our advertising. They are set only if you accept.',a:'Accept',r:'Reject',s:'Settings',h:'Cookie settings',an:'Analytics',and:'Google Analytics: how many people visit the site and which pages they open.',ad:'Advertising',add:'Lets Google Ads measure which adverts lead to bookings.',n:'Necessary',nd:'Only your choice on this banner is stored. Always on.',sv:'Save',m:'More information',lbl:'Cookies'},
-es:{t:'Usamos cookies para medir las visitas y el resultado de nuestra publicidad. Solo se instalan si las aceptas.',a:'Aceptar',r:'Rechazar',s:'Configurar',h:'Configuración de cookies',an:'Analíticas',and:'Google Analytics: cuántas personas visitan la web y qué páginas abren.',ad:'Publicidad',add:'Permite a Google Ads medir qué anuncios generan reservas.',n:'Necesarias',nd:'Solo se guarda tu elección en este aviso. Siempre activas.',sv:'Guardar',m:'Más información',lbl:'Cookies'},
-ru:{t:'Мы используем cookies, чтобы считать посещения и результат рекламы. Они ставятся, только если вы согласны.',a:'Принять',r:'Отклонить',s:'Настроить',h:'Настройки cookies',an:'Аналитика',and:'Google Analytics: сколько людей заходит на сайт и какие страницы открывает.',ad:'Реклама',add:'Позволяет Google Ads видеть, какие объявления приводят к записи.',n:'Необходимые',nd:'Хранится только ваш выбор в этом окне. Всегда включены.',sv:'Сохранить',m:'Подробнее',lbl:'Cookies'}
+en:{t:'We use cookies to measure visits and the results of our advertising, and to show the Google map. They are set only if you accept.',g:'Google map',gd:'Shows the map and our Google rating on the site. Google may set its own cookies.',a:'Accept',r:'Reject',s:'Settings',h:'Cookie settings',an:'Analytics',and:'Google Analytics: how many people visit the site and which pages they open.',ad:'Advertising',add:'Lets Google Ads measure which adverts lead to bookings.',n:'Necessary',nd:'Only your choice on this banner is stored. Always on.',sv:'Save',m:'More information',lbl:'Cookies'},
+es:{t:'Usamos cookies para medir las visitas y el resultado de nuestra publicidad, y para mostrar el mapa de Google. Solo se instalan si las aceptas.',g:'Mapa de Google',gd:'Muestra el mapa y nuestra valoración de Google en la web. Google puede instalar sus cookies.',a:'Aceptar',r:'Rechazar',s:'Configurar',h:'Configuración de cookies',an:'Analíticas',and:'Google Analytics: cuántas personas visitan la web y qué páginas abren.',ad:'Publicidad',add:'Permite a Google Ads medir qué anuncios generan reservas.',n:'Necesarias',nd:'Solo se guarda tu elección en este aviso. Siempre activas.',sv:'Guardar',m:'Más información',lbl:'Cookies'},
+ru:{t:'Мы используем cookies, чтобы считать посещения и результат рекламы, и чтобы показывать карту Google. Они ставятся, только если вы согласны.',g:'Карта Google',gd:'Показывает карту и наш рейтинг в Google на сайте. Google может установить свои cookies.',a:'Принять',r:'Отклонить',s:'Настроить',h:'Настройки cookies',an:'Аналитика',and:'Google Analytics: сколько людей заходит на сайт и какие страницы открывает.',ad:'Реклама',add:'Позволяет Google Ads видеть, какие объявления приводят к записи.',n:'Необходимые',nd:'Хранится только ваш выбор в этом окне. Всегда включены.',sv:'Сохранить',m:'Подробнее',lbl:'Cookies'}
 }[L]||null;
 if(!T)return;
 window.dataLayer=window.dataLayer||[];
@@ -14,6 +14,11 @@ gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personali
 function read(){try{var c=JSON.parse(localStorage.getItem(KEY));if(c&&c.t&&Date.now()-c.t<YEAR)return c}catch(e){}return null}
 function save(c){try{localStorage.setItem(KEY,JSON.stringify({a:c.a?1:0,m:c.m?1:0,t:Date.now()}))}catch(e){}}
 function clearCookies(){document.cookie.split(';').forEach(function(p){var n=p.split('=')[0].trim();if(/^_(ga|gcl|gid|gat)/.test(n)){var h=location.hostname.split('.');for(var i=0;i<h.length-1;i++){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/;domain=.'+h.slice(i).join('.')}document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'}})}
+var MAPKEY='bh_map';
+function mapOK(){try{return localStorage.getItem(MAPKEY)==='1'}catch(e){return false}}
+function mapCss(){if(document.getElementById('gmap-css'))return;var st=document.createElement('style');st.id='gmap-css';st.textContent='.gmap{width:100%;max-width:1200px;margin:0 auto;height:170px;border:1px solid #4a4843;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:0 20px;box-sizing:border-box}'+'.gmap.on{padding:0;height:320px}.gmap iframe{display:block;width:100%;height:100%;border:0}'+'.gmap button{font:inherit;font-weight:400;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#f4f1ea;background:none;border:1px solid #f4f1ea;padding:15px 22px;cursor:pointer}'+'.gmap button:hover{background:#f4f1ea;color:#000}.gmap small{font-size:12px;font-weight:300;color:#9a968d;max-width:420px}'+'@media (min-width:900px){.gmap.on{height:400px}}';document.head.appendChild(st)}
+function loadMaps(){document.querySelectorAll('.gmap[data-src]').forEach(function(d){if(d.querySelector('iframe'))return;var f=document.createElement('iframe');f.src=d.getAttribute('data-src');f.title=d.getAttribute('data-title')||'Google Maps';f.loading='lazy';f.referrerPolicy='no-referrer-when-downgrade';f.setAttribute('allowfullscreen','');d.textContent='';d.appendChild(f);d.classList.add('on')})}
+function setMap(v){try{if(v)localStorage.setItem(MAPKEY,'1');else localStorage.removeItem(MAPKEY)}catch(e){}if(v)loadMaps()}
 var loaded=false;
 function apply(c){
 gtag('consent','update',{analytics_storage:c.a?'granted':'denied',ad_storage:c.m?'granted':'denied',ad_user_data:c.m?'granted':'denied',ad_personalization:c.m?'granted':'denied'});
@@ -22,7 +27,7 @@ if(!c.a&&!c.m)clearCookies();
 }
 var box;
 function close(){if(box){box.remove();box=null}}
-function decide(c){save(c);apply(c);close()}
+function decide(c){save(c);apply(c);setMap(!!c.g);close()}
 function legalUrl(){var a=document.querySelector('a[data-legal]');return a?a.getAttribute('href').split('#')[0]+'#cookies':'#'}
 function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt)e.textContent=txt;return e}
 function banner(){
@@ -30,23 +35,25 @@ close();box=el('div','ck');box.setAttribute('role','dialog');box.setAttribute('a
 var p=el('p','',T.t+' ');var m=el('a','',T.m);m.href=legalUrl();p.appendChild(m);box.appendChild(p);
 var b=el('div','ckb');var a=el('button','',T.a),r=el('button','',T.r),s=el('button','ckl',T.s);
 a.type=r.type=s.type='button';
-a.onclick=function(){decide({a:1,m:1})};r.onclick=function(){decide({a:0,m:0})};s.onclick=settings;
+a.onclick=function(){decide({a:1,m:1,g:1})};r.onclick=function(){decide({a:0,m:0,g:0})};s.onclick=settings;
 b.appendChild(r);b.appendChild(a);b.appendChild(s);box.appendChild(b);document.body.appendChild(box);
 }
 function row(title,desc,id,on,dis){var w=el('label','ckr');var i=el('input');i.type='checkbox';i.id=id;i.checked=on;i.disabled=!!dis;var d=el('span');d.appendChild(el('strong','',title));d.appendChild(el('small','',desc));w.appendChild(i);w.appendChild(d);return w}
 function settings(){
 var c=read()||{a:0,m:0};close();box=el('div','ck cks');box.setAttribute('role','dialog');box.setAttribute('aria-label',T.h);
 box.appendChild(el('p','ckh',T.h));
-box.appendChild(row(T.n,T.nd,'ck_n',true,true));box.appendChild(row(T.an,T.and,'ck_a',!!c.a));box.appendChild(row(T.ad,T.add,'ck_m',!!c.m));
+box.appendChild(row(T.n,T.nd,'ck_n',true,true));box.appendChild(row(T.an,T.and,'ck_a',!!c.a));box.appendChild(row(T.ad,T.add,'ck_m',!!c.m));box.appendChild(row(T.g,T.gd,'ck_g',mapOK()));
 var b=el('div','ckb');var sv=el('button','',T.sv),r=el('button','',T.r),a=el('button','',T.a);sv.type=r.type=a.type='button';
-sv.onclick=function(){decide({a:document.getElementById('ck_a').checked,m:document.getElementById('ck_m').checked})};
-r.onclick=function(){decide({a:0,m:0})};a.onclick=function(){decide({a:1,m:1})};
+sv.onclick=function(){decide({a:document.getElementById('ck_a').checked,m:document.getElementById('ck_m').checked,g:document.getElementById('ck_g').checked})};
+r.onclick=function(){decide({a:0,m:0,g:0})};a.onclick=function(){decide({a:1,m:1,g:1})};
 b.appendChild(r);b.appendChild(a);b.appendChild(sv);box.appendChild(b);document.body.appendChild(box);
 }
 var c=read();if(c)apply(c);
 function start(){
+if(document.querySelector('.gmap')){mapCss();if(mapOK())loadMaps()}
 if(!c)banner();
 document.addEventListener('click',function(e){
+if(e.target.closest&&e.target.closest('.gmap button')){setMap(1);gtag('event','map_open',{page_lang:L});return}
 var a=e.target.closest&&e.target.closest('a');if(!a)return;
 if(a.hasAttribute('data-cookie-settings')){e.preventDefault();settings();return}
 var h=a.getAttribute('href')||'';
