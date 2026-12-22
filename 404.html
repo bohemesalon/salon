@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Página no encontrada | BOHÈME</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tenor+Sans&amp;family=Jost:wght@300;400&amp;display=swap">
+<link rel="stylesheet" href="/assets/site.css?v=18">
+<style>.nf{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 24px;text-align:center}.nf img{width:min(280px,80%);height:auto}.nf h1{font-size:14px;font-weight:400;letter-spacing:.16em;color:#a9a59c;margin:26px 0 10px}.nf p{font-weight:300;color:#a9a59c;margin-bottom:28px}.nf .cta{max-width:420px}</style>
+</head>
+<body>
+<main class="nf">
+<a href="/"><img src="/assets/img/logo.png" alt="BOHÈME Beauty Salon" width="900" height="372"></a>
+<h1 id="nf-h">PÁGINA NO ENCONTRADA</h1>
+<p id="nf-p">Esta dirección ya no existe. Aquí tienes lo más buscado:</p>
+<div class="cta">
+<a class="btn fill" id="nf-home" href="/es/">INICIO</a>
+<div class="split s3"><a class="btn" id="nf-hair" href="/es/hair/">PELUQUERÍA</a><a class="btn" id="nf-nails" href="/es/nails/">UÑAS</a><a class="btn" id="nf-brows" href="/es/brows/">CEJAS</a></div>
+<a class="btn" id="nf-book" href="https://n1490060.alteg.io">RESERVAR ONLINE</a>
+</div>
+</main>
+<script>
+(function(){
+var T={
+en:{t:'Page not found | BOHÈME',h:'PAGE NOT FOUND',p:'This address no longer exists. Here is what people look for most:',home:'HOME',hair:'HAIR',nails:'NAILS',brows:'BROWS',book:'BOOK ONLINE',b:'https://n1491028.alteg.io'},
+ru:{t:'Страница не найдена | BOHÈME',h:'СТРАНИЦА НЕ НАЙДЕНА',p:'Такого адреса больше нет. Вот что ищут чаще всего:',home:'ГЛАВНАЯ',hair:'ВОЛОСЫ',nails:'НОГТИ',brows:'БРОВИ',book:'ЗАПИСАТЬСЯ ОНЛАЙН',b:'https://n1490062.alteg.io'}
+};
+var m=location.pathname.match(/^\/(en|es|ru)\//);
+var l=m?m[1]:(navigator.language||'es').slice(0,2).toLowerCase();
+if(l!=='en'&&l!=='ru')return;
+var x=T[l];document.documentElement.lang=l;document.title=x.t;
+function s(id,txt,href){var e=document.getElementById(id);if(!e)return;e.textContent=txt;if(href)e.setAttribute('href',href)}
+s('nf-h',x.h);s('nf-p',x.p);s('nf-home',x.home,'/'+l+'/');s('nf-hair',x.hair,'/'+l+'/hair/');s('nf-nails',x.nails,'/'+l+'/nails/');s('nf-brows',x.brows,'/'+l+'/brows/');s('nf-book',x.book,x.b);
+})();
+</script>
+</body>
+</html>
