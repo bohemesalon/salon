@@ -8,18 +8,30 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tenor+Sans&amp;family=Jost:wght@300;400&amp;display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=18">
-<style>.nf{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 24px;text-align:center}.nf img{width:min(280px,80%);height:auto}.nf h1{font-size:14px;font-weight:400;letter-spacing:.16em;color:#a9a59c;margin:26px 0 10px}.nf p{font-weight:300;color:#a9a59c;margin-bottom:28px}.nf .cta{max-width:420px}</style>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#000;color:#f4f1ea;font-family:Jost,system-ui,sans-serif;font-weight:400}
+.nf{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 24px;text-align:center}
+.nf .lg{display:block;width:min(280px,80%);margin:0 auto}
+.nf .lg img{display:block;width:100%;height:auto}
+.nf h1{font-family:"Tenor Sans",Jost,sans-serif;font-size:14px;font-weight:400;letter-spacing:.16em;color:#a9a59c;margin:28px 0 10px}
+.nf p{font-weight:300;font-size:16px;line-height:1.55;color:#a9a59c;margin-bottom:28px}
+.nfb{width:100%;max-width:420px;display:flex;flex-direction:column;gap:12px}
+.nf3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.nb{display:block;text-align:center;border:1px solid #4a4843;color:#f4f1ea;text-decoration:none;font-size:13px;letter-spacing:.12em;padding:17px 8px;transition:border-color .2s}
+.nb:hover{border-color:#f4f1ea}
+.nb.fill{background:#f4f1ea;border-color:#f4f1ea;color:#000}
+</style>
 </head>
 <body>
 <main class="nf">
-<a href="/"><img src="/assets/img/logo.png" alt="BOHÈME Beauty Salon" width="900" height="372"></a>
+<a class="lg" href="/"><img src="/assets/img/logo.png" alt="BOHÈME Beauty Salon" width="900" height="372"></a>
 <h1 id="nf-h">PÁGINA NO ENCONTRADA</h1>
 <p id="nf-p">Esta dirección ya no existe. Aquí tienes lo más buscado:</p>
-<div class="cta">
-<a class="btn fill" id="nf-home" href="/es/">INICIO</a>
-<div class="split s3"><a class="btn" id="nf-hair" href="/es/hair/">PELUQUERÍA</a><a class="btn" id="nf-nails" href="/es/nails/">UÑAS</a><a class="btn" id="nf-brows" href="/es/brows/">CEJAS</a></div>
-<a class="btn" id="nf-book" href="https://n1490060.alteg.io">RESERVAR ONLINE</a>
+<div class="nfb">
+<a class="nb fill" id="nf-home" href="/es/">INICIO</a>
+<div class="nf3"><a class="nb" id="nf-hair" href="/es/hair/">PELUQUERÍA</a><a class="nb" id="nf-nails" href="/es/nails/">UÑAS</a><a class="nb" id="nf-brows" href="/es/brows/">CEJAS</a></div>
+<a class="nb" id="nf-book" href="https://n1490060.alteg.io">RESERVAR ONLINE</a>
 </div>
 </main>
 <script>
