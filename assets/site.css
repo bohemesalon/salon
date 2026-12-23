@@ -272,12 +272,13 @@ main:has(.hero) .facts h3{font-size:16px;line-height:1.35}
 .prodline .brands .mv{width:150px;height:auto}
 .prodline .brands .er{height:26px;width:auto}
 .prodline .brands .cap{font-size:13px;line-height:1.5;color:#a9a59c;letter-spacing:.02em;text-align:center}
-/* language switch: seven languages in one row (23.12) */
+/* language switch: eight languages in one row (23.12) */
 .top .langs,.mtop .langs{gap:0;font-size:12px;letter-spacing:.05em}
-.top .langs a,.mtop .langs a{padding:14px 6px}
+.top .langs a,.mtop .langs a{padding:14px 5px}
 .mtop{flex-wrap:wrap}
 .foot .langs{flex-wrap:wrap;justify-content:center}
-@media (max-width:349px){.top .langs a,.mtop .langs a{padding:14px 4px}}
+@media (max-width:374px){.top .langs a,.mtop .langs a{padding:14px 4px}}
+@media (max-width:349px){.top .langs a,.mtop .langs a{padding:14px 3px}}
 @media (max-width:349px){.btn{letter-spacing:.08em;padding-left:8px;padding-right:8px}}
 .top .btn.sm{white-space:nowrap}
 .phero .lead{text-wrap:balance}
