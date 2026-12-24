@@ -77,7 +77,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();
 /* Visitors from Google Ads book via separate Altegio forms.
    src=b26|n26|c27|w27 (campaign "final URL suffix" in Google Ads) -> that campaign's forms ("Реклама Boheme26/Nails26/Cejas27/Winter27 <lang>");
-   other ad traffic (gclid/gbraid/wbraid or src=ads without a campaign code) -> "Реклама ES/EN/RU".
+   gad_campaignid (campaign number Google adds to every ad link) -> same campaigns when src is missing;
+   other ad traffic (gclid/gbraid/wbraid/gad_* or src=ads without a campaign code, i.e. the Smart campaign) -> "Реклама ES/EN/RU".
    For the same visitors the WhatsApp buttons open with a short ready message ending in the campaign code
    (Ref. B26 / N26 / C27 / W27, or AD when the campaign is not known), so the salon sees where the chat came from. */
 (function(){
@@ -85,9 +86,12 @@ var LANG={'1490060':'es','1491028':'en','1490062':'ru'};
 var GEN={es:'1491277',en:'1491276',ru:'1491278'};
 var CAMP={b26:{en:'1491923',ru:'1491924',es:'1492360'},n26:{en:'1491925',ru:'1491927',es:'1492361'},c27:{es:'1491928',en:'1491929'},w27:{en:'1492354',es:'1492356',ru:'1492359'}};
 var WA={es:['Hola, quiero pedir cita.','Ref.'],en:['Hello, I would like to book an appointment.','Ref.'],ru:['Здравствуйте, хочу записаться.','Код'],uk:['Вітаю, хочу записатися.','Код'],ro:['Hola, quiero pedir cita.','Ref.']};
+var CID={'23453988394':'b26','24059674025':'n26','24609663751':'w27'};
 var q=location.search,m=q.match(/[?&]src=([a-z0-9]+)(?=&|#|$)/i),src=m?m[1].toLowerCase():'';
 var camp=Object.prototype.hasOwnProperty.call(CAMP,src)?src:'';
-if(!camp&&src!=='ads'&&!/[?&](gclid|gbraid|wbraid)=/.test(q))return;
+var cid=(q.match(/[?&]gad_campaignid=(\d+)/)||[])[1];
+if(!camp&&cid&&Object.prototype.hasOwnProperty.call(CID,cid))camp=CID[cid];
+if(!camp&&src!=='ads'&&!/[?&](gclid|gbraid|wbraid|gad_source|gad_campaignid)=/.test(q))return;
 var tag=camp||'ads';
 var wl=WA[(document.documentElement.lang||'en').slice(0,2)]||WA.en;
 var wtxt=wl[0]+' ('+wl[1]+' '+(camp?camp.toUpperCase():'AD')+')';
