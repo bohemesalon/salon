@@ -9,6 +9,7 @@
 - Payment: cash, bank cards, Apple Pay, Google Pay, gift vouchers. Prices include VAT and materials.
 - Professional hair brands used: Redken (listed in the [official Redken salon finder](https://www.redken.eu/es-es/encuentratusalon)), Medavita, Erayba.
 - Hairdressers have more than 20 years of experience. Tools are sterilised and nail files are single-use.
+- International clients: residents, winter guests and holidaymakers from the UK, Ireland, Norway, Sweden, Denmark, Finland, Iceland, Germany, Switzerland, Austria, the Netherlands and Belgium come regularly. There is always somebody at reception who speaks fluent English.
 - Independent rankings: No. 1 of 15 hair salons in Alicante in the [MapaLocal guide](https://mapalocal.es/guia/alicante/peluquerias/#boheme) (December 2026); No. 1 in Alicante province among hair salons open on Sunday in [La Peluquería](https://lapeluqueria.com.es/alicante/alicante/boheme) (2026); No. 1 in Alicante province for pedicures in [unas.com.es](https://unas.com.es/alicante/alicante/boheme) (2026); listed first in the BestSalons lists of [hair salons](https://www.bestsalons.com/es/alicante/hair) and [beauty salons](https://www.bestsalons.com/es/alicante/beauty) in Alicante.
 - Not offered: hair extensions, lash extensions, keratin straightening, perms, beard grooming.
 
@@ -48,4 +49,4 @@
 
 ## Other languages
 
-- [Deutsch](https://boheme.es/de/), [Français](https://boheme.es/fr/), [Italiano](https://boheme.es/it/), [Nederlands](https://boheme.es/nl/), [Română](https://boheme.es/ro/), [Українська](https://boheme.es/uk/)
+- [Deutsch](https://boheme.es/de/), [Français](https://boheme.es/fr/), [Italiano](https://boheme.es/it/), [Nederlands](https://boheme.es/nl/), [Norsk](https://boheme.es/no/), [Svenska](https://boheme.es/sv/), [Dansk](https://boheme.es/da/), [Suomi](https://boheme.es/fi/), [Română](https://boheme.es/ro/), [Українська](https://boheme.es/uk/)
