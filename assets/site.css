@@ -300,3 +300,19 @@ main:has(.hero) .facts h3{font-size:16px;line-height:1.35}
 .facts h3 a{text-underline-offset:5px;text-decoration-thickness:1px;text-decoration-color:#6b675f}
 .facts h3 a:hover{text-decoration-color:#f4f1ea}
 @media (min-width:900px){.foot .fsv{flex-basis:100%;justify-content:flex-start;gap:0 30px;padding-bottom:26px}.fsv.hsv{gap:0 34px}}
+/* languages: EN ES RU in view, the other ten in a list (24.12) */
+.top .langs,.mtop .langs,.top:has(.brand) .langs{display:flex;align-items:center;justify-content:flex-end;gap:2px;font-size:13px;letter-spacing:.08em}
+.top .langs>a,.mtop .langs>a,.top:has(.brand) .langs>a{padding:12px 8px}
+.ml{position:relative}
+.ml summary{list-style:none;display:flex;align-items:center;gap:6px;cursor:pointer;color:#a9a59c;padding:12px 0 12px 8px;border-bottom:1px solid transparent;white-space:nowrap}
+.ml summary::-webkit-details-marker{display:none}
+.ml summary:hover,.ml[open] summary,.ml summary.on{color:#f4f1ea}
+.ml[open] svg{transform:rotate(180deg)}
+.mll{position:absolute;right:0;top:100%;z-index:60;display:grid;grid-template-columns:1fr 1fr;min-width:264px;padding:8px 0;background:#121110;border:1px solid #3a3833}
+.top .mll a,.mtop .mll a,.top:has(.brand) .mll a{color:#d9d5cc;text-decoration:none;text-align:left;font-size:15px;letter-spacing:.03em;white-space:nowrap;padding:12px 18px;border-bottom:0}
+.top .mll a:hover,.mtop .mll a:hover{color:#f4f1ea}
+.top .mll a[aria-current],.mtop .mll a[aria-current]{color:#f4f1ea;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
+@media (max-width:899px){.ml summary.on{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}}
+@media (max-width:899px){.top:has(.brand) .langs{position:relative;justify-content:center}.top:has(.brand) .ml{position:static}.top:has(.brand) .mll{right:auto;left:50%;transform:translateX(-50%)}}
+@media (max-width:349px){.legal h1,.legal h2{overflow-wrap:anywhere}}
+@media (min-width:900px){.top .langs>a,.mtop .langs>a,.top:has(.brand) .langs>a{padding:12px 7px}.ml summary.on{border-bottom-color:#f4f1ea}}
