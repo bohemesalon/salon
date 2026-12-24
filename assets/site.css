@@ -272,15 +272,17 @@ main:has(.hero) .facts h3{font-size:16px;line-height:1.35}
 .prodline .brands .mv{width:150px;height:auto}
 .prodline .brands .er{height:26px;width:auto}
 .prodline .brands .cap{font-size:13px;line-height:1.5;color:#a9a59c;letter-spacing:.02em;text-align:center}
-/* language switch: nine languages in one row (23.12) */
-.top .langs,.mtop .langs{gap:0;font-size:12px;letter-spacing:.05em}
-.top .langs a,.mtop .langs a{padding:14px 4px}
+/* language switch: thirteen languages; phones: two rows of seven, desktop: one row (24.12) */
+.top .langs,.mtop .langs{display:grid;grid-template-columns:repeat(7,auto);justify-content:end;gap:0;font-size:12px;letter-spacing:.05em;text-align:center}
+.top .langs a,.mtop .langs a{padding:9px 5px 8px}
 .mtop{flex-wrap:wrap}
+.top:has(.brand) .langs{justify-content:center}
+.top:has(.brand) .langs a{padding:9px 9px 8px}
 .foot .langs{flex-wrap:wrap;justify-content:center}
-@media (max-width:899px){.foot .langs{gap:0;letter-spacing:.1em}.foot .langs a{padding:12px 6px}}
-@media (max-width:374px){.foot .langs a{padding:12px 4px}}
-@media (max-width:374px){.top .langs a,.mtop .langs a{padding:14px 3px}}
-@media (max-width:349px){.top .langs,.mtop .langs{letter-spacing:.02em}.top .langs a,.mtop .langs a{padding:14px 2.5px}}
+@media (max-width:899px){.foot .langs{display:grid;grid-template-columns:repeat(7,auto);gap:0;letter-spacing:.1em;text-align:center}.foot .langs a{padding:12px 7px}}
+@media (max-width:374px){.foot .langs a{padding:12px 6px}.top .langs a,.mtop .langs a{padding:9px 4px 8px}}
+@media (max-width:349px){.top .langs,.mtop .langs{letter-spacing:.02em}}
+@media (max-width:899px){.top .langs a[aria-current],.mtop .langs a[aria-current],.foot .langs a[aria-current]{border-bottom-color:transparent;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}}
 @media (max-width:349px){.btn{letter-spacing:.08em;padding-left:8px;padding-right:8px}}
 .top .btn.sm{white-space:nowrap}
 .phero .lead{text-wrap:balance}
@@ -288,7 +290,8 @@ main:has(.hero) .facts h3{font-size:16px;line-height:1.35}
 @media (max-width:899px){.top:has(.brand){flex-wrap:wrap}.top:has(.brand) .tr{flex-basis:100%;justify-content:center}}
 @media (min-width:900px) and (max-width:1199px){.tiles.t3 .tname{font-size:26px}}
 @media (min-width:1280px) and (max-width:1599px){.top:has(.brand) .dnav{display:none}.top:has(.brand) .mbtn{display:block}}
-@media (min-width:900px){.top .langs,.mtop .langs{font-size:13px;letter-spacing:.1em}.top .langs a,.mtop .langs a{padding:12px 6px}}
+@media (min-width:900px){.top .langs,.mtop .langs,.top:has(.brand) .langs{display:flex;justify-content:flex-end;font-size:13px;letter-spacing:.06em}.top .langs a,.mtop .langs a,.top:has(.brand) .langs a{padding:12px 4px}}
+@media (min-width:1500px){.top .langs a,.mtop .langs a,.top:has(.brand) .langs a{padding:12px 6px}}
 /* links to every service page: footer and home (23.12) */
 .fsv{display:flex;flex-wrap:wrap;justify-content:center;gap:0 22px;width:100%;padding-bottom:18px}
 .fsv a{color:#d9d5cc;font-size:14px;letter-spacing:.04em;text-underline-offset:4px;text-decoration-color:#4a4843;padding:11px 0}
