@@ -25,6 +25,7 @@
 - [Hairdresser and hair salon](https://boheme.es/en/hair/): cuts, styling, colour, full price list
 - [Haircuts](https://boheme.es/en/haircut/): women €40-60, men €30, wash and blow-dry included
 - [Balayage and hair colour](https://boheme.es/en/hair-colour/): how colour work is done, times and prices
+- [Root touch-up](https://boheme.es/en/root-touch-up/): root colour (root retouch) with 100% grey coverage, €60-90, 1 h 30 to 2 h, wash and blow-dry included
 - [Nail salon](https://boheme.es/en/nails/): manicure, pedicure, gel nails, full price list
 - [Manicure](https://boheme.es/en/manicure/)
 - [Gel nail extensions](https://boheme.es/en/nail-extensions/): gel or polygel, €60-80 with manicure and gel colour included, 2 to 3 hours
@@ -37,6 +38,7 @@
 
 - [Peluquería](https://boheme.es/es/hair/): corte, color, balayage, peinados y precios
 - [Balayage, mechas y color](https://boheme.es/es/color/)
+- [Retoque de raíz](https://boheme.es/es/retoque-de-raiz/): raíces con cobertura de canas al 100 %, 60-90 €, lavado y secado incluidos
 - [Salón de uñas](https://boheme.es/es/nails/)
 - [Manicura](https://boheme.es/es/manicura/)
 - [Pedicura](https://boheme.es/es/pedicura/)
@@ -49,6 +51,7 @@
 ## Русский
 
 - [Салон красоты в Аликанте](https://boheme.es/ru/): парикмахерская, маникюр, педикюр, брови и ресницы, говорим по-русски
+- [Окрашивание и балаяж](https://boheme.es/ru/okrashivanie/), [окрашивание корней и седины](https://boheme.es/ru/okrashivanie-kornej/)
 - [Волосы](https://boheme.es/ru/hair/), [ногти](https://boheme.es/ru/nails/), [брови и ресницы](https://boheme.es/ru/brows/), [вопросы и ответы](https://boheme.es/ru/faq/)
 
 ## Other languages
