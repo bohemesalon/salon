@@ -82,7 +82,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
    For the same visitors the WhatsApp buttons open with a short ready message ending in the campaign code
    (Ref. B26 / N26 / C27 / W27, or AD when the campaign is not known), so the salon sees where the chat came from. */
 (function(){
-var LANG={'1490060':'es','1491028':'en','1490062':'ru'};
+/* site forms per language; ad campaigns have forms only in es/en/ru, so the other languages fall back to one of them */
+var LANG={'1490060':'es','1491028':'en','1490062':'ru','1495018':'en','1495019':'en','1495020':'en','1495021':'en','1495022':'en','1495023':'en','1495024':'en','1495025':'es','1495026':'ru'};
 var GEN={es:'1491277',en:'1491276',ru:'1491278'};
 var CAMP={b26:{en:'1491923',ru:'1491924',es:'1492360'},n26:{en:'1491925',ru:'1491927',es:'1492361'},c27:{es:'1491928',en:'1491929'},w27:{en:'1492354',es:'1492356',ru:'1492359'}};
 var WA={es:['Hola, quiero pedir cita.','Ref.'],en:['Hello, I would like to book an appointment.','Ref.'],ru:['Здравствуйте, хочу записаться.','Код'],uk:['Вітаю, хочу записатися.','Код'],ro:['Hola, quiero pedir cita.','Ref.']};
@@ -101,7 +102,7 @@ var here=location.pathname;
 document.querySelectorAll('a[href]').forEach(function(a){
 var h=a.getAttribute('href')||'';
 if(/^https:\/\/wa\.me\/\d+$/.test(h)){a.setAttribute('href',h+'?text='+encodeURIComponent(wtxt));return}
-if(/alteg\.io/.test(h)){a.setAttribute('href',h.replace(/\bn(1490060|1491028|1490062)\.alteg\.io/,function(x,id){return 'n'+form(id)+'.alteg.io'}));return}
+if(/alteg\.io/.test(h)){a.setAttribute('href',h.replace(/\bn(\d+)\.alteg\.io/,function(x,id){return LANG[id]?'n'+form(id)+'.alteg.io':x}));return}
 if(/^(#|tel:|mailto:|javascript:)/i.test(h))return;
 var u;try{u=new URL(h,location.href)}catch(e){return}
 if(u.origin!==location.origin||u.pathname===here)return;
