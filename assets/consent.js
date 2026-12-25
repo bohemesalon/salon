@@ -82,10 +82,11 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
    For the same visitors the WhatsApp buttons open with a short ready message ending in the campaign code
    (Ref. B26 / N26 / C27 / W27, or AD when the campaign is not known), so the salon sees where the chat came from. */
 (function(){
-/* site forms per language; ad campaigns have forms only in es/en/ru, so the other languages fall back to one of them */
-var LANG={'1490060':'es','1491028':'en','1490062':'ru','1495018':'en','1495019':'en','1495020':'en','1495021':'en','1495022':'en','1495023':'en','1495024':'en','1495025':'es','1495026':'ru'};
+/* site forms per language. A campaign without a form in that language uses the FB one (ro -> es, uk -> ru, the rest -> en) */
+var LANG={'1490060':'es','1491028':'en','1490062':'ru','1495018':'de','1495019':'fr','1495020':'it','1495021':'nl','1495022':'no','1495023':'da','1495024':'fi','1495025':'ro','1495026':'uk'};
+var FB={de:'en',fr:'en',it:'en',nl:'en',no:'en',da:'en',fi:'en',ro:'es',uk:'ru'};
 var GEN={es:'1491277',en:'1491276',ru:'1491278'};
-var CAMP={b26:{en:'1491923',ru:'1491924',es:'1492360'},n26:{en:'1491925',ru:'1491927',es:'1492361'},c27:{es:'1491928',en:'1491929'},w27:{en:'1492354',es:'1492356',ru:'1492359'}};
+var CAMP={b26:{en:'1491923',ru:'1491924',es:'1492360',de:'1495027',fr:'1495028',it:'1495029',nl:'1495030',no:'1495031'},n26:{en:'1491925',ru:'1491927',es:'1492361'},c27:{es:'1491928',en:'1491929'},w27:{en:'1492354',es:'1492356',ru:'1492359'}};
 var WA={es:['Hola, quiero pedir cita.','Ref.'],en:['Hello, I would like to book an appointment.','Ref.'],ru:['Здравствуйте, хочу записаться.','Код'],uk:['Вітаю, хочу записатися.','Код'],ro:['Hola, quiero pedir cita.','Ref.']};
 var CID={'23453988394':'b26','24059674025':'n26','24609663751':'w27'};
 var q=location.search,m=q.match(/[?&]src=([a-z0-9]+)(?=&|#|$)/i),src=m?m[1].toLowerCase():'';
@@ -96,7 +97,7 @@ if(!camp&&src!=='ads'&&!/[?&](gclid|gbraid|wbraid|gad_source|gad_campaignid)=/.t
 var tag=camp||'ads';
 var wl=WA[(document.documentElement.lang||'en').slice(0,2)]||WA.en;
 var wtxt=wl[0]+' ('+wl[1]+' '+(camp?camp.toUpperCase():'AD')+')';
-function form(id){var l=LANG[id];return (camp&&CAMP[camp][l])||GEN[l]}
+function form(id){var l=LANG[id],f=FB[l]||l;return (camp&&(CAMP[camp][l]||CAMP[camp][f]))||GEN[f]}
 function fix(){
 var here=location.pathname;
 document.querySelectorAll('a[href]').forEach(function(a){
