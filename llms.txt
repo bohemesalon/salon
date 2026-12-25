@@ -22,10 +22,12 @@
 
 ## English
 
-- [Hair salon](https://boheme.es/en/hair/): cuts, styling, colour, full price list
+- [Hairdresser and hair salon](https://boheme.es/en/hair/): cuts, styling, colour, full price list
+- [Haircuts](https://boheme.es/en/haircut/): women €40-60, men €30, wash and blow-dry included
 - [Balayage and hair colour](https://boheme.es/en/hair-colour/): how colour work is done, times and prices
 - [Nail salon](https://boheme.es/en/nails/): manicure, pedicure, gel nails, full price list
 - [Manicure](https://boheme.es/en/manicure/)
+- [Gel nail extensions](https://boheme.es/en/nail-extensions/): gel or polygel, €60-80 with manicure and gel colour included, 2 to 3 hours
 - [Pedicure](https://boheme.es/en/pedicure/)
 - [Brows and lashes](https://boheme.es/en/brows/)
 - [Questions and answers](https://boheme.es/en/faq/)
