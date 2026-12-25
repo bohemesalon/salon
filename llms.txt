@@ -38,6 +38,7 @@
 ## Español
 
 - [Peluquería](https://boheme.es/es/hair/): corte, color, balayage, peinados y precios
+- [Corte de pelo](https://boheme.es/es/corte-de-pelo/): mujer 40-60 €, hombre 30 €, lavado y peinado incluidos
 - [Balayage, mechas y color](https://boheme.es/es/color/)
 - [Retoque de raíz](https://boheme.es/es/retoque-de-raiz/): raíces con cobertura de canas al 100 %, 60-90 €, lavado y secado incluidos
 - [Bono regalo](https://boheme.es/es/bono-regalo/): por el importe que elijas desde 40 €, se compra en el salón
