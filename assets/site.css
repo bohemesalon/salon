@@ -316,3 +316,5 @@ main:has(.hero) .facts h3{font-size:16px;line-height:1.35}
 @media (max-width:899px){.top:has(.brand) .langs{position:relative;justify-content:center}.top:has(.brand) .ml{position:static}.top:has(.brand) .mll{right:auto;left:50%;transform:translateX(-50%)}}
 @media (max-width:349px){.legal h1,.legal h2{overflow-wrap:anywhere}}
 @media (min-width:900px){.top .langs>a,.mtop .langs>a,.top:has(.brand) .langs>a{padding:12px 7px}.ml summary.on{border-bottom-color:#f4f1ea}}
+#reviews p:has(>a.more){display:none}
+.prate a[href*="local/reviews"]{pointer-events:none;text-decoration:none}
