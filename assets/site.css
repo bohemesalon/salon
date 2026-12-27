@@ -350,3 +350,7 @@ main .sec .qa>summary h2,main .sec .qa>summary h3{font-family:'Jost',system-ui,s
 .qa .facts>div{border:0;padding:0 0 16px}
 main .sec .qa .facts h3{font-size:14px}
 @media (min-width:900px){main .sec .qa>summary h2,main .sec .qa>summary h3{font-size:18px}.qa>p,.qa>.note{font-size:16px}}
+/* experts block: heading and line close in size */
+main #experts h2{font-size:18px;line-height:1.35;text-wrap:balance}
+#experts .note{font-size:16px;line-height:1.4;color:#d9d5cc;margin-top:-6px}
+@media (min-width:900px){main #experts h2{font-size:24px}#experts .note{font-size:20px;margin-top:-10px}}
