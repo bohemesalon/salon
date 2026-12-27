@@ -334,3 +334,18 @@ main:has(.hero) .facts h3{font-size:16px;line-height:1.35}
 .xcards b{font-weight:400;font-size:15px;letter-spacing:.12em;text-transform:uppercase;text-decoration:underline;text-underline-offset:5px;margin-top:6px}
 .xcards span{font-size:13.5px;line-height:1.45;color:#b9b5ac;text-wrap:balance}
 @media (min-width:900px){.palso{margin-block:-4px}.xcards{gap:32px}.xcards span{font-size:15px}}
+/* questions and explanations: folded list after the prices */
+.qas{width:100%}
+.qa{border-top:1px solid #2c2b28}
+.qa:last-child{border-bottom:1px solid #2c2b28}
+.qa>summary{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:17px 0;cursor:pointer;list-style:none}
+.qa>summary::-webkit-details-marker{display:none}
+.qa>summary::after{content:"+";flex:none;font-size:22px;font-weight:300;line-height:1;color:#a9a59c}
+.qa[open]>summary::after{content:"\2013"}
+.qa>summary:hover h2,.qa>summary:hover h3{color:#fff}
+main .sec .qa>summary h2,main .sec .qa>summary h3{font-family:'Jost',system-ui,sans-serif;font-weight:400;font-size:17px;line-height:1.4;letter-spacing:0;text-transform:none;color:#ece8df}
+.qa>p,.qa>.note{font-size:15px;font-weight:300;line-height:1.55;color:#d9d5cc;padding:0 34px 20px 0;max-width:820px}
+.qa>.facts{padding-bottom:20px}
+.qa .facts>div{border:0;padding:0 0 16px}
+main .sec .qa .facts h3{font-size:14px}
+@media (min-width:900px){main .sec .qa>summary h2,main .sec .qa>summary h3{font-size:18px}.qa>p,.qa>.note{font-size:16px}}
