@@ -24,7 +24,8 @@
 ## English
 
 - [Hairdresser and hair salon](https://boheme.es/en/hair/): cuts, styling, colour, full price list
-- [Haircuts](https://boheme.es/en/haircut/): women €40-60, men €30, wash and blow-dry included
+- [Women's haircut](https://boheme.es/en/haircut/): women €40-60, men €30, wash and blow-dry included
+- [Wedding hair and makeup](https://boheme.es/en/wedding-hair-makeup/): bridal updo from €60, hair and makeup from €200, in the salon, at home or at the hotel, up to 3 people per wedding
 - [Balayage](https://boheme.es/en/balayage/): €180-350 with wash, Plex protection, toner and styling included, 3 to 4 hours; AirTouch €220-390, highlights €150-250
 - [Hair colour](https://boheme.es/en/hair-colour/): roots, full colour with grey coverage, toner, blonde and colour correction, times and prices
 - [Root touch-up](https://boheme.es/en/root-touch-up/): root colour (root retouch) with 100% grey coverage, €60-90, 1 h 30 to 2 h, wash and blow-dry included
@@ -43,6 +44,7 @@
 
 - [Peluquería](https://boheme.es/es/hair/): corte, color, balayage, peinados y precios
 - [Corte de pelo](https://boheme.es/es/corte-de-pelo/): mujer 40-60 €, hombre 30 €, lavado y peinado incluidos
+- [Novias](https://boheme.es/es/peluqueria-novias/): recogido desde 60 €, peinado y maquillaje desde 200 €, en el salón, en casa o en el hotel
 - [Balayage, mechas y color](https://boheme.es/es/color/)
 - [Retoque de raíz](https://boheme.es/es/retoque-de-raiz/): raíces con cobertura de canas al 100 %, 60-90 €, lavado y secado incluidos
 - [Bono regalo](https://boheme.es/es/bono-regalo/): por el importe que elijas desde 40 €, se compra en el salón
