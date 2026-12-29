@@ -81,14 +81,15 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
    src=b26|n26|c27|w27 (campaign "final URL suffix" in Google Ads) -> that campaign's forms ("Реклама Boheme26/Nails26/Cejas27/Winter27 <lang>");
    gad_campaignid (campaign number Google adds to every ad link) -> same campaigns when src is missing;
    other ad traffic (gclid/gbraid/wbraid/gad_* or src=ads without a campaign code, i.e. the Smart campaign) -> "Реклама <lang>".
-   For the same visitors the WhatsApp buttons open with a short ready message ending in the campaign code
-   (Ref. B26 / N26 / C27 / W27, or AD when the campaign is not known), so the salon sees where the chat came from. */
+   For the same visitors the WhatsApp buttons open with a short ready greeting, "Hello BOHÈME!", so the salon sees the chat came from an ad.
+   The sign after it is the campaign: 💅 Nails26, ✂️ Boheme 26, 😊 Winter-27; no sign when the campaign is not known. */
 (function(){
 /* site forms per language. A campaign without a form in that language uses the general ad form of the same language ("Реклама <lang>") */
 var LANG={'1490060':'es','1491028':'en','1490062':'ru','1495018':'de','1495019':'fr','1495020':'it','1495021':'nl','1495022':'no','1495023':'da','1495024':'fi','1495025':'ro','1495026':'uk','1495042':'pl'};
 var GEN={es:'1491277',en:'1491276',ru:'1491278',de:'1495033',fr:'1495032',it:'1495034',nl:'1495037',no:'1495039',da:'1495040',fi:'1495035',ro:'1495036',uk:'1495038',pl:'1495043'};
 var CAMP={b26:{en:'1491923',ru:'1491924',es:'1492360',de:'1495027',fr:'1495028',it:'1495029',nl:'1495030',no:'1495031'},n26:{en:'1491925',ru:'1491927',es:'1492361'},c27:{es:'1491928',en:'1491929'},w27:{en:'1492354',es:'1492356',ru:'1492359'}};
-var WA={es:['Hola, quiero pedir cita.','Ref.'],en:['Hello, I would like to book an appointment.','Ref.'],ru:['Здравствуйте, хочу записаться.','Код'],uk:['Вітаю, хочу записатися.','Код'],ro:['Hola, quiero pedir cita.','Ref.']};
+var WA={es:'¡Hola, BOHÈME!',en:'Hello BOHÈME!',ru:'Здравствуйте, BOHÈME!',uk:'Вітаю, BOHÈME!',ro:'¡Hola, BOHÈME!'};
+var SIGN={n26:'💅',b26:'✂️',w27:'😊'};
 var CID={'23453988394':'b26','24059674025':'n26','24609663751':'w27'};
 var q=location.search,m=q.match(/[?&]src=([a-z0-9]+)(?=&|#|$)/i),src=m?m[1].toLowerCase():'';
 var camp=Object.prototype.hasOwnProperty.call(CAMP,src)?src:'';
@@ -97,7 +98,7 @@ if(!camp&&cid&&Object.prototype.hasOwnProperty.call(CID,cid))camp=CID[cid];
 if(!camp&&src!=='ads'&&!/[?&](gclid|gbraid|wbraid|gad_source|gad_campaignid)=/.test(q))return;
 var tag=camp||'ads';
 var wl=WA[(document.documentElement.lang||'en').slice(0,2)]||WA.en;
-var wtxt=wl[0]+' ('+wl[1]+' '+(camp?camp.toUpperCase():'AD')+')';
+var wtxt=wl+(SIGN[camp]?' '+SIGN[camp]:'');
 function form(id){var l=LANG[id];return (camp&&CAMP[camp][l])||GEN[l]}
 function fix(){
 var here=location.pathname;
